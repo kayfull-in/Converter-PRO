@@ -6,91 +6,193 @@
 <title>Конвертер PRO - Политика конфиденциальности и пользовательское соглашение</title>
 <style>
   :root{
-    --bg:#EDF1F9; --card:#FFFFFF; --card2:#F4F7FD; --line:#D8E0F0;
-    --text:#0E1631; --text2:#4E5A7E; --text3:#8792AE;
-    --accent:#1B4DFF; --accent2:#00A6D6; --warn:#B45309; --warnbg:#FEF3C7;
-    --ok:#15803D; --okbg:#DCFCE7; --hero1:#1B34C9; --hero2:#5B21B6; --hero3:#0E7490;
+    --bg:#EDF1F9; --bg2:#E3E9F6; --card:#FFFFFF; --card2:#F4F7FD; --line:#D8E0F0;
+    --text:#0E1631; --text2:#414D71; --text3:#7A85A3;
+    --accent:#1B4DFF; --accent2:#00A6D6; --violet:#5B21B6; --magenta:#BE185D;
+    --warn:#9A5B00; --warnbg:#FEF3C7; --warnline:#F0B429;
+    --ok:#0F6B33; --okbg:#DCFCE7; --okline:#34D399;
+    --danger:#B91C1C; --dangerbg:#FEE2E2; --dangerline:#F87171;
+    --hero1:#16259B; --hero2:#4A1D86; --hero3:#0B5F76;
+    --track:#DCE3F2; --thumb:#9AA8CC; --thumbHover:#1B4DFF;
   }
   html[data-theme="dark"]{
-    --bg:#070B18; --card:#121A33; --card2:#18213D; --line:#27314F;
-    --text:#EAF0FF; --text2:#A3B2D6; --text3:#6E7EA8;
-    --accent:#5B9DFF; --accent2:#22D3EE; --warn:#FACC15; --warnbg:#2A2213;
-    --ok:#4ADE80; --okbg:#122A1C; --hero1:#1E3A8A; --hero2:#4C1D95; --hero3:#0E7490;
+    --bg:#070B18; --bg2:#0B1122; --card:#121A33; --card2:#18213D; --line:#27314F;
+    --text:#EAF0FF; --text2:#B4C2E0; --text3:#7F8FB8;
+    --accent:#5B9DFF; --accent2:#22D3EE; --violet:#A78BFA; --magenta:#FF4FD8;
+    --warn:#FACC15; --warnbg:#2A2213; --warnline:#7A5C12;
+    --ok:#4ADE80; --okbg:#122A1C; --okline:#1F6B3E;
+    --danger:#FF7A7A; --dangerbg:#2C1414; --dangerline:#7A2626;
+    --hero1:#16259B; --hero2:#4A1D86; --hero3:#0B5F76;
+    --track:#141C33; --thumb:#3A4670; --thumbHover:#5B9DFF;
   }
   @media (prefers-color-scheme: dark){
     html[data-theme="auto"]{
-      --bg:#070B18; --card:#121A33; --card2:#18213D; --line:#27314F;
-      --text:#EAF0FF; --text2:#A3B2D6; --text3:#6E7EA8;
-      --accent:#5B9DFF; --accent2:#22D3EE; --warn:#FACC15; --warnbg:#2A2213;
-      --ok:#4ADE80; --okbg:#122A1C; --hero1:#1E3A8A; --hero2:#4C1D95; --hero3:#0E7490;
+      --bg:#070B18; --bg2:#0B1122; --card:#121A33; --card2:#18213D; --line:#27314F;
+      --text:#EAF0FF; --text2:#B4C2E0; --text3:#7F8FB8;
+      --accent:#5B9DFF; --accent2:#22D3EE; --violet:#A78BFA; --magenta:#FF4FD8;
+      --warn:#FACC15; --warnbg:#2A2213; --warnline:#7A5C12;
+      --ok:#4ADE80; --okbg:#122A1C; --okline:#1F6B3E;
+      --danger:#FF7A7A; --dangerbg:#2C1414; --dangerline:#7A2626;
+      --track:#141C33; --thumb:#3A4670; --thumbHover:#5B9DFF;
     }
   }
+
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
+  html{scroll-behavior:smooth; scrollbar-color:var(--thumb) var(--track); scrollbar-width:thin}
+  ::-webkit-scrollbar{width:11px;height:11px}
+  ::-webkit-scrollbar-track{background:var(--track)}
+  ::-webkit-scrollbar-thumb{
+    background:var(--thumb);border-radius:99px;border:3px solid var(--track);
+  }
+  ::-webkit-scrollbar-thumb:hover{background:var(--thumbHover)}
+  ::-webkit-scrollbar-corner{background:var(--track)}
+
   body{
     margin:0; background:var(--bg); color:var(--text);
-    font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-    -webkit-text-size-adjust:100%;
+    font:16px/1.68 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    -webkit-text-size-adjust:100%; overflow-x:hidden;
   }
-  .wrap{max-width:860px;margin:0 auto;padding:0 18px}
+  body::before{
+    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(680px 420px at 12% -6%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%),
+      radial-gradient(560px 380px at 96% 8%, color-mix(in srgb, var(--magenta) 12%, transparent), transparent 72%),
+      radial-gradient(720px 460px at 50% 108%, color-mix(in srgb, var(--accent2) 12%, transparent), transparent 70%);
+    opacity:.75;
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:0 18px;position:relative;z-index:1}
+
+  /* ---------- HERO ---------- */
   .hero{
-    background:linear-gradient(135deg,var(--hero1),var(--hero2) 55%,var(--hero3));
-    color:#fff;padding:34px 0 30px;
+    position:relative;overflow:hidden;color:#FFFFFF;
+    background:linear-gradient(135deg,var(--hero1) 0%,var(--hero2) 52%,var(--hero3) 100%);
+    padding:38px 0 34px;
   }
-  .hero h1{margin:8px 0 6px;font-size:30px;letter-spacing:-.02em}
-  .hero .lead{margin:0;font-size:16px;opacity:.94}
-  .hero .meta{margin:10px 0 0;font-size:12.5px;opacity:.8}
+  .hero::before{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(3,7,20,.34) 0%,rgba(3,7,20,.14) 60%,rgba(3,7,20,.30) 100%);
+  }
+  .hero::after{
+    content:"";position:absolute;left:0;right:0;bottom:0;height:24px;
+    background-image:
+      repeating-linear-gradient(90deg, rgba(255,255,255,.70) 0 1px, transparent 1px 60px),
+      repeating-linear-gradient(90deg, rgba(255,255,255,.34) 0 1px, transparent 1px 12px);
+    background-size:100% 24px, 100% 12px;
+    background-position:bottom left, bottom left;
+    background-repeat:repeat-x;
+    opacity:.55;
+  }
+  .hero .wrap{z-index:2}
+  .hero h1,.hero p,.hero span,.hero strong{color:#FFFFFF}
+  .hero h1{
+    margin:12px 0 8px;font-size:clamp(28px,6vw,36px);letter-spacing:-.025em;line-height:1.12;
+    text-shadow:0 2px 10px rgba(3,7,20,.45);
+  }
+  .hero .lead{margin:0;font-size:clamp(15px,3.4vw,17.5px);color:#F2F6FF;font-weight:600;
+    text-shadow:0 1px 6px rgba(3,7,20,.5)}
+  .hero .meta{margin:12px 0 0;font-size:12.5px;color:#DCE6FF;letter-spacing:.02em;
+    text-shadow:0 1px 5px rgba(3,7,20,.5)}
+  .hero .row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
   .badge{
-    display:inline-block;padding:4px 11px;border-radius:999px;
-    background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);
-    font-size:12px;font-weight:700;letter-spacing:.06em;
+    display:inline-block;padding:5px 12px;border-radius:999px;
+    background:rgba(255,255,255,.20);border:1px solid rgba(255,255,255,.55);
+    font-size:12px;font-weight:800;letter-spacing:.08em;color:#FFFFFF;
+    text-shadow:0 1px 4px rgba(3,7,20,.5);
   }
-  .nav{
-    position:sticky;top:0;z-index:9;background:var(--card);
-    border-bottom:1px solid var(--line);
+  .hero .tag{
+    display:inline-block;padding:5px 12px;border-radius:999px;font-size:12px;font-weight:600;
+    background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.32);color:#F2F6FF;
   }
-  .nav .wrap{display:flex;gap:6px;overflow-x:auto;padding:10px 18px}
+
+  /* ---------- NAV ---------- */
+  .nav{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line)}
+  .nav .bar{height:3px;background:var(--track)}
+  .nav .fill{height:3px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2) 60%,var(--magenta))}
+  .nav .wrap{display:flex;gap:7px;overflow-x:auto;padding:10px 18px;scrollbar-width:none}
+  .nav .wrap::-webkit-scrollbar{height:0}
   .nav a{
     flex:0 0 auto;padding:8px 14px;border-radius:11px;text-decoration:none;
     background:var(--card2);border:1px solid var(--line);
-    color:var(--text2);font-size:13px;font-weight:600;white-space:nowrap;
+    color:var(--text2);font-size:13px;font-weight:700;white-space:nowrap;
+    transition:color .15s, border-color .15s, background .15s;
   }
   .nav a:hover{color:var(--accent);border-color:var(--accent)}
-  main{padding:22px 0 40px}
+  .nav a.on{
+    color:#FFFFFF;background:linear-gradient(135deg,var(--accent),var(--violet));
+    border-color:transparent;
+  }
+  html[data-theme="dark"] .nav a.on{color:#06101F}
+  @media (prefers-color-scheme: dark){ html[data-theme="auto"] .nav a.on{color:#06101F} }
+
+  main{padding:22px 0 44px}
   .card{
     background:var(--card);border:1px solid var(--line);border-radius:20px;
-    padding:22px;margin:0 0 18px;scroll-margin-top:70px;
+    padding:22px;margin:0 0 18px;scroll-margin-top:78px;position:relative;overflow:hidden;
+  }
+  .card::before{
+    content:"";position:absolute;left:0;top:0;bottom:0;width:4px;
+    background:linear-gradient(180deg,var(--accent),var(--accent2) 55%,var(--magenta));
   }
   .card > h2{
-    margin:0 0 4px;font-size:21px;letter-spacing:-.01em;
+    margin:0 0 4px;font-size:clamp(19px,4.4vw,23px);letter-spacing:-.015em;
     padding-bottom:12px;border-bottom:2px solid var(--accent);
   }
-  .kicker{margin:0 0 16px;font-size:12px;font-weight:700;letter-spacing:.09em;
+  .kicker{margin:0 0 14px;font-size:11.5px;font-weight:800;letter-spacing:.11em;
     text-transform:uppercase;color:var(--accent)}
-  h3{margin:22px 0 8px;font-size:16px;color:var(--text)}
+  h3{margin:24px 0 8px;font-size:16.5px;color:var(--text);letter-spacing:-.005em}
   p{margin:8px 0;color:var(--text2)}
-  p.n{padding-left:2px}
   strong{color:var(--text)}
   .box{border-radius:14px;padding:14px 16px;margin:14px 0;border:1px solid var(--line)}
-  .box.ok{background:var(--okbg);border-color:var(--ok)}
-  .box.warn{background:var(--warnbg);border-color:var(--warn)}
   .box p{margin:6px 0;color:var(--text)}
-  .box .t{font-weight:700;font-size:13.5px;letter-spacing:.02em}
-  ul{margin:8px 0 8px 20px;padding:0;color:var(--text2)}
-  li{margin:5px 0}
-  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
-  th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
-  th{background:var(--card2);color:var(--text);font-size:12.5px;
-    text-transform:uppercase;letter-spacing:.04em}
+  .box .t{font-weight:800;font-size:13.5px;letter-spacing:.02em;margin-bottom:4px}
+  .box.ok{background:var(--okbg);border-color:var(--okline)}
+  .box.ok .t{color:var(--ok)}
+  .box.warn{background:var(--warnbg);border-color:var(--warnline)}
+  .box.warn .t{color:var(--warn)}
+  .box.danger{background:var(--dangerbg);border-color:var(--dangerline)}
+  .box.danger .t{color:var(--danger)}
+  ul{margin:10px 0 10px 20px;padding:0;color:var(--text2)}
+  li{margin:7px 0}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}
+  th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+  th{background:var(--card2);color:var(--text);font-size:12px;
+    text-transform:uppercase;letter-spacing:.05em}
   td{color:var(--text2)}
   code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
     background:var(--card2);border:1px solid var(--line);border-radius:6px;
     padding:1px 6px;font-size:13px;color:var(--text)}
   a{color:var(--accent)}
-  footer{padding:0 0 40px;color:var(--text3);font-size:12.5px;text-align:center}
+  .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:4px 0 0}
+  .fact{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+  .fact b{display:block;font-size:13.5px;color:var(--text);margin-bottom:2px}
+  .fact span{font-size:12px;color:var(--text3)}
+  .mail{
+    display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border-radius:13px;
+    background:linear-gradient(135deg,var(--accent),var(--violet));color:#FFFFFF;
+    font-weight:700;text-decoration:none;font-size:14.5px;
+  }
+  html[data-theme="dark"] .mail{color:#06101F}
+  @media (prefers-color-scheme: dark){ html[data-theme="auto"] .mail{color:#06101F} }
+  footer{padding:0 0 46px;color:var(--text3);font-size:12.5px;text-align:center}
+  .top{
+    position:fixed;right:16px;bottom:16px;z-index:30;width:46px;height:46px;border-radius:15px;
+    border:1px solid var(--line);background:var(--card);color:var(--accent);
+    font-size:19px;font-weight:800;cursor:pointer;opacity:0;pointer-events:none;
+    transition:opacity .2s, transform .2s;transform:translateY(8px);
+  }
+  .top.show{opacity:1;pointer-events:auto;transform:translateY(0)}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *{transition:none !important;animation:none !important}
+  }
   @media print{
-    .nav{display:none} .hero{background:#fff;color:#000}
-    .card{break-inside:avoid;border-color:#bbb} body{background:#fff}
+    .nav,.top{display:none}
+    body::before{display:none}
+    .hero{background:#FFFFFF;color:#000}
+    .hero h1,.hero p,.hero span,.hero .lead,.hero .meta,.badge,.hero .tag{color:#000;text-shadow:none}
+    .hero::before,.hero::after{display:none}
+    .card{break-inside:avoid;border-color:#bbb}
+    body{background:#fff}
   }
 </style>
 </head>
@@ -98,7 +200,11 @@
 
 <header class="hero">
   <div class="wrap">
-    <span class="badge">12+</span>
+    <div class="row">
+      <span class="badge">12+</span>
+      <span class="tag">Без регистрации</span>
+      <span class="tag">Данные только на устройстве</span>
+    </div>
     <h1>Конвертер PRO</h1>
     <p class="lead">Политика конфиденциальности и пользовательское соглашение</p>
     <p class="meta">Единый документ. Редакция от 17 декабря 2026 г.</p>
@@ -106,141 +212,202 @@
 </header>
 
 <nav class="nav">
+  <div class="bar"><div class="fill" id="fill"></div></div>
   <div class="wrap">
-    <a href="#privacy">Конфиденциальность</a>
-    <a href="#terms">Соглашение</a>
-    <a href="#sources">Источники данных</a>
-    <a href="#contacts">Контакты</a>
+    <a href="#privacy" data-s="privacy">Конфиденциальность</a>
+    <a href="#terms" data-s="terms">Соглашение</a>
+    <a href="#sources" data-s="sources">Источники данных</a>
+    <a href="#contacts" data-s="contacts">Контакты</a>
   </div>
 </nav>
 
 <main class="wrap">
 
-<section class="card" id="privacy">
-  <p class="kicker">Часть первая</p>
-  <h2>Политика конфиденциальности</h2>
+  <section class="card" id="summary">
+    <p class="kicker">Коротко о главном</p>
+    <div class="facts">
+      <div class="fact"><b>Личные данные не собираются</b><span>Имя, телефон, e-mail, геолокация не запрашиваются</span></div>
+      <div class="fact"><b>Всё хранится локально</b><span>Настройки, избранное, история и кэш на устройстве</span></div>
+      <div class="fact"><b>Расчёты справочные</b><span>Не заменяют нормативы и консультацию специалиста</span></div>
+      <div class="fact"><b>Возраст 12+</b><span>Есть справочные финансовые и медицинские разделы</span></div>
+    </div>
+  </section>
 
-  <h3>1. Общие положения</h3>
-  <p class="n">1.1. Настоящая Политика конфиденциальности (далее - «Политика») описывает, как мобильное приложение «Конвертер PRO» (далее - «Приложение») обрабатывает и защищает информацию пользователей.</p>
-  <p class="n">1.2. Используя Приложение, Пользователь принимает условия настоящей Политики.</p>
+  <section class="card" id="privacy">
+    <p class="kicker">Часть первая</p>
+    <h2>Политика конфиденциальности</h2>
 
-  <h3>2. Какие данные собирает Приложение</h3>
-  <div class="box ok">
-    <p class="t">Личные данные не собираются</p>
-    <p>Приложение не запрашивает имя, адрес, номер телефона, e-mail, геолокацию, данные банковских карт и иные персональные данные.</p>
-  </div>
-  <p class="n">2.1. Приложение <strong>НЕ СОБИРАЕТ, НЕ ПЕРЕДАЁТ И НЕ ХРАНИТ</strong> на своих серверах какие-либо личные данные пользователей. Собственных серверов у Приложения нет.</p>
-  <p class="n">2.2. Приложение <strong>НЕ ТРЕБУЕТ РЕГИСТРАЦИИ</strong> и не создаёт учётные записи пользователей.</p>
-  <p class="n">2.3. Все данные, вводимые пользователем, хранятся <strong>ИСКЛЮЧИТЕЛЬНО ЛОКАЛЬНО</strong> на устройстве и никуда не передаются: настройки формата чисел и темы, список избранных разделов, последние 20 конвертаций, кэш котировок.</p>
-  <p class="n">2.4. Значения, вводимые в калькуляторы (рост, вес, возраст, пол, суммы, расходы, параметры топлива, тока, кабеля и прочее), обрабатываются в оперативной памяти для расчёта и не отправляются наружу.</p>
-  <p class="n">2.5. Пользователь может удалить локальные данные в разделе «Настройки» либо вместе с удалением Приложения.</p>
+    <h3>1. Общие положения</h3>
+    <p>1.1. Настоящая Политика конфиденциальности (далее - «Политика») описывает, как мобильное приложение «Конвертер PRO» (далее - «Приложение») обрабатывает и защищает информацию пользователей.</p>
+    <p>1.2. Используя Приложение, Пользователь принимает условия настоящей Политики.</p>
 
-  <h3>3. Разрешения устройства</h3>
-  <table>
-    <tr><th>Разрешение</th><th>Зачем нужно</th></tr>
-    <tr><td><code>INTERNET</code></td><td>Загрузка котировок и показ рекламного баннера. Без сети конвертеры и калькуляторы работают офлайн.</td></tr>
-    <tr><td><code>ACCESS_NETWORK_STATE</code></td><td>Проверка доступности сети перед запросом, чтобы корректно показать сохранённые данные.</td></tr>
-    <tr><td><code>AD_ID</code></td><td>Добавляется рекламным SDK для подбора и учёта показов рекламы. Отключается в настройках Android.</td></tr>
-  </table>
-  <p class="n">3.1. Приложение не запрашивает доступ к камере, микрофону, контактам, SMS, звонкам, файлам, календарю и точному местоположению.</p>
+    <h3>2. Какие данные собирает Приложение</h3>
+    <div class="box ok">
+      <p class="t">Личные данные не собираются</p>
+      <p>Приложение не запрашивает имя, адрес, номер телефона, e-mail, геолокацию, данные банковских карт и иные персональные сведения.</p>
+    </div>
+    <p>2.1. Приложение <strong>НЕ СОБИРАЕТ, НЕ ПЕРЕДАЁТ И НЕ ХРАНИТ</strong> какие-либо личные данные пользователей: имя, адрес, номер телефона, e-mail, геолокацию, данные банковских карт и т.п.</p>
+    <p>2.2. Приложение <strong>НЕ ТРЕБУЕТ РЕГИСТРАЦИИ</strong> и не создаёт учётные записи пользователей.</p>
+    <p>2.3. Все данные, вводимые пользователем, хранятся <strong>ИСКЛЮЧИТЕЛЬНО ЛОКАЛЬНО</strong> на устройстве и никуда не передаются: настройки формата чисел и темы, список избранных разделов, последние 20 конвертаций, кэш котировок.</p>
+    <p>2.4. Значения, вводимые в калькуляторы (рост, вес, возраст, пол, суммы, расходы, параметры топлива, тока, кабеля и прочее), обрабатываются в оперативной памяти для расчёта и не отправляются наружу.</p>
+    <p>2.5. Пользователь может удалить локальные данные в разделе «Настройки» либо вместе с удалением Приложения.</p>
 
-  <h3>4. Передача данных третьим лицам</h3>
-  <p class="n">4.1. Приложение <strong>НЕ ПЕРЕДАЁТ</strong> содержимое расчётов, историю, избранное и настройки третьим лицам.</p>
-  <p class="n">4.2. Для получения публичных котировок Приложение обращается к сторонним сервисам: ЦБ РФ, CoinGecko, MOEX ISS, Stooq, Yahoo Finance. При таком запросе сервер получает IP-адрес и стандартные технические заголовки - это неизбежная часть работы интернета. Введённые пользователем значения в этих запросах не участвуют.</p>
-  <p class="n">4.3. Приложение использует рекламный сервис <strong>Яндекс.Реклама</strong> (Yandex Mobile Ads SDK), который может использовать идентификатор устройства для показа рекламы. Яндекс.Реклама обрабатывает данные в соответствии с собственной Политикой конфиденциальности. Пользователь может отключить персонализированную рекламу в настройках своего устройства.</p>
-  <p class="n">4.4. Регион может определяться рекламной сетью приблизительно, по IP-адресу. Точное местоположение Приложение не запрашивает.</p>
+    <h3>3. Разрешения устройства</h3>
+    <table>
+      <tr><th>Разрешение</th><th>Зачем нужно</th></tr>
+      <tr><td><code>INTERNET</code></td><td>Загрузка котировок и показ рекламного баннера. Без сети конвертеры и калькуляторы работают офлайн.</td></tr>
+      <tr><td><code>ACCESS_NETWORK_STATE</code></td><td>Проверка доступности сети перед запросом, чтобы корректно показать сохранённые данные.</td></tr>
+      <tr><td><code>AD_ID</code></td><td>Добавляется рекламным SDK для подбора и учёта показов рекламы.</td></tr>
+    </table>
+    <p>3.1. Приложение не запрашивает доступ к камере, микрофону, контактам, SMS, звонкам, файлам, календарю и точному местоположению.</p>
 
-  <h3>5. Виджет на рабочем столе</h3>
-  <p class="n">5.1. Виджет читает только локальный кэш котировок, сохранённый Приложением. Собственных сетевых запросов виджет не выполняет.</p>
+    <h3>4. Передача данных третьим лицам</h3>
+    <p>4.1. Приложение <strong>НЕ ПЕРЕДАЁТ</strong> содержимое расчётов, историю, избранное и настройки третьим лицам.</p>
+    <p>4.2. Для получения публичных котировок Приложение обращается к сторонним сервисам: ЦБ РФ, CoinGecko, MOEX ISS, Stooq, Yahoo Finance. При таком запросе сервер получает IP-адрес и стандартные технические заголовки - это неизбежная часть работы интернета. Введённые пользователем значения в этих запросах не участвуют.</p>
+    <p>4.3. Приложение использует рекламный сервис <strong>Яндекс.Реклама</strong> (Yandex Mobile Ads SDK), который может использовать идентификатор устройства для показа рекламы. Яндекс.Реклама обрабатывает данные в соответствии с собственной Политикой конфиденциальности.</p>
+    <p>4.4. Регион может определяться рекламной сетью приблизительно, по IP-адресу. Точное местоположение Приложение не запрашивает.</p>
 
-  <h3>6. Безопасность и ответственность Пользователя</h3>
-  <p class="n">6.1. Приложение не передаёт пользовательские данные на серверы Правообладателя, поскольку таких серверов не имеет.</p>
-  <p class="n">6.2. Пользователь самостоятельно несёт ответственность за сохранность данных своего устройства и за резервное копирование важных для него значений. История и избранное не синхронизируются между устройствами.</p>
+    <h3>5. Виджет на рабочем столе</h3>
+    <p>5.1. Виджет читает только локальный кэш котировок, сохранённый Приложением. Собственных сетевых запросов виджет не выполняет.</p>
 
-  <h3>7. Возрастные ограничения</h3>
-  <div class="box warn">
-    <p class="t">Возрастная категория 12+</p>
-    <p>Приложение содержит рекламные объявления, а также справочные сведения о мерах объёма, финансовых, технических и медицинских расчётах. Приложение не предназначено для детей младше 12 лет.</p>
-  </div>
+    <h3>6. Безопасность и ответственность Пользователя</h3>
+    <p>6.1. Пользовательские данные, вводимые в Приложение, <strong>не передаются Правообладателю и не сохраняются им</strong>.</p>
+    <p>6.2. Пользователь самостоятельно несёт ответственность за сохранность данных своего устройства и за резервное копирование важных для него значений. История и избранное не синхронизируются между устройствами.</p>
 
-  <h3>8. Изменение Политики</h3>
-  <p class="n">8.1. Правообладатель оставляет за собой право вносить изменения в настоящую Политику. Новая редакция вступает в силу с момента её публикации на данной странице.</p>
-  <p class="n">8.2. Пользователь обязуется самостоятельно отслеживать изменения в Политике.</p>
-</section>
+    <h3>7. Возрастные ограничения</h3>
+    <div class="box warn">
+      <p class="t">Возрастная категория 12+</p>
+      <p>Приложение содержит рекламные объявления, а также справочные сведения о мерах объёма, финансовых, технических и медицинских расчётах. Приложение не предназначено для детей младше 12 лет.</p>
+    </div>
 
-<section class="card" id="terms">
-  <p class="kicker">Часть вторая</p>
-  <h2>Пользовательское соглашение (оферта)</h2>
+    <h3>8. Изменение Политики</h3>
+    <p>8.1. Правообладатель оставляет за собой право вносить изменения в настоящую Политику. Новая редакция вступает в силу с момента её публикации на данной странице.</p>
+    <p>8.2. Пользователь обязуется самостоятельно отслеживать изменения в Политике.</p>
+  </section>
 
-  <div class="box warn">
-    <p class="t">Важно</p>
-    <p>Используя Приложение, Вы автоматически соглашаетесь со всеми условиями настоящего Соглашения. Если Вы не согласны с условиями - удалите Приложение и прекратите его использование.</p>
-  </div>
+  <section class="card" id="terms">
+    <p class="kicker">Часть вторая</p>
+    <h2>Пользовательское соглашение (оферта)</h2>
 
-  <h3>1. Общие положения</h3>
-  <p class="n">1.1. Настоящее Соглашение регулирует отношения между Правообладателем приложения «Конвертер PRO» (далее - «Правообладатель») и Пользователем.</p>
-  <p class="n">1.2. Использование Приложения означает полное и безоговорочное принятие Пользователем условий настоящего Соглашения.</p>
-  <p class="n">1.3. Сам факт установки, открытия или начала использования Приложения является безусловным согласием (акцептом) Пользователя со всеми условиями настоящей Оферты. Отказ от принятия условий возможен только путём удаления Приложения и прекращения его использования.</p>
+    <div class="box danger">
+      <p class="t">Важно</p>
+      <p>Используя Приложение, Вы автоматически соглашаетесь со всеми условиями настоящего Соглашения. Если Вы не согласны с условиями - удалите Приложение и прекратите его использование.</p>
+    </div>
 
-  <h3>2. Статус Приложения и полный отказ от ответственности</h3>
-  <p class="n">2.1. Приложение предоставляется Пользователю <strong>«КАК ЕСТЬ» (AS IS)</strong> и предназначено исключительно для <strong>справочного</strong> перевода единиц измерения и вспомогательных расчётов.</p>
-  <p class="n">2.2. Правообладатель <strong>НЕ ГАРАНТИРУЕТ</strong>, что Приложение будет работать непрерывно, быстро, надёжно и без ошибок на любых моделях устройств.</p>
-  <p class="n">2.3. <strong>ПОЛЬЗОВАТЕЛЬ ОСОЗНАЁТ И ПРИНИМАЕТ</strong>, что:</p>
-  <ul>
-    <li>Результаты расчётов <strong>не являются официальными документами</strong>: ни бухгалтерскими, ни налоговыми, ни медицинскими, ни проектными, ни судовыми.</li>
-    <li>Расчёты топлива, бункера и смены топлива, сечения кабеля, резьб и сверл, вязкости, уровня звука, ИМТ, налогов, кредитов и вкладов носят <strong>ориентировочный характер</strong> и требуют сверки с нормативными документами, судовыми процедурами, таблицами производителей и консультациями специалистов.</li>
-    <li>Котировки валют, криптовалют, акций, фондов, облигаций и металлов поступают из сторонних источников, <strong>могут идти с задержкой, быть неточными или недоступными</strong>, и не являются инвестиционной рекомендацией.</li>
-    <li>Размерные сетки обуви и одежды различаются у брендов и фасонов; приведённые соответствия приблизительны.</li>
-    <li>Приложение может работать некорректно или внезапно завершиться по причинам, не зависящим от Правообладателя: ограничения операционной системы, действия производителя устройства, нехватка памяти, перегрев, разряд аккумулятора, отсутствие сети.</li>
-    <li>Правообладатель <strong>НЕ НЕСЁТ ОТВЕТСТВЕННОСТИ</strong> за любые убытки, потерю данных, материальный ущерб, производственные простои, упущенную выгоду или иные последствия, возникшие в результате использования или невозможности использования Приложения.</li>
-    <li>Пользователь использует Приложение <strong>НА СВОЙ СОБСТВЕННЫЙ СТРАХ И РИСК</strong>.</li>
-    <li>Пользователь несёт полную ответственность за сохранность своих данных: история, избранное и настройки хранятся только на устройстве и могут быть утрачены при удалении Приложения, сбросе устройства или сбое.</li>
-  </ul>
+    <h3>1. Общие положения</h3>
+    <p>1.1. Настоящее Соглашение регулирует отношения между Правообладателем приложения «Конвертер PRO» (далее - «Правообладатель») и Пользователем.</p>
+    <p>1.2. Использование Приложения означает полное и безоговорочное принятие Пользователем условий настоящего Соглашения.</p>
+    <p>1.3. Сам факт установки, открытия или начала использования Приложения является безусловным согласием (акцептом) Пользователя со всеми условиями настоящей Оферты. Отказ от принятия условий возможен только путём удаления Приложения и прекращения его использования.</p>
 
-  <h3>3. Законность использования</h3>
-  <p class="n">3.1. Пользователь обязуется использовать Приложение исключительно в рамках действующего законодательства Российской Федерации и страны своего пребывания.</p>
-  <p class="n">3.2. Пользователь не вправе использовать Приложение для действий, нарушающих права третьих лиц, а также для подделки документов, отчётности или результатов измерений.</p>
-  <p class="n">3.3. Вся ответственность за неправомерное использование Приложения и за решения, принятые на основе его расчётов, лежит исключительно на Пользователе.</p>
+    <h3>2. Статус Приложения и полный отказ от ответственности</h3>
+    <p>2.1. Приложение предоставляется Пользователю <strong>«КАК ЕСТЬ» (AS IS)</strong> и предназначено исключительно для <strong>справочного</strong> перевода единиц измерения и вспомогательных расчётов.</p>
+    <p>2.2. Правообладатель <strong>НЕ ГАРАНТИРУЕТ</strong>, что Приложение будет работать непрерывно, быстро, надёжно и без ошибок на любых моделях устройств.</p>
+    <p>2.3. <strong>ПОЛЬЗОВАТЕЛЬ ОСОЗНАЁТ И ПРИНИМАЕТ</strong>, что:</p>
+    <ul>
+      <li>Результаты расчётов <strong>не являются официальными документами</strong>: ни бухгалтерскими, ни налоговыми, ни медицинскими, ни проектными, ни судовыми.</li>
+      <li>Расчёты топлива, бункера и смены топлива, сечения кабеля, резьб и сверл, вязкости, уровня звука, ИМТ, налогов, кредитов и вкладов носят <strong>ориентировочный характер</strong>, приведены на дату публикации настоящего документа и со временем могут устареть. Они требуют сверки с нормативными документами, судовыми процедурами, таблицами производителей и консультациями специалистов.</li>
+      <li>Котировки валют, криптовалют, акций, фондов, облигаций и металлов поступают из сторонних источников, <strong>могут идти с задержкой, быть неточными или недоступными</strong>, и не являются инвестиционной рекомендацией.</li>
+      <li>Размерные сетки обуви и одежды различаются у брендов и фасонов; приведённые соответствия приблизительны.</li>
+      <li>Приложение может работать некорректно или внезапно завершиться по причинам, не зависящим от Правообладателя: ограничения операционной системы, действия производителя устройства, нехватка памяти, перегрев, разряд аккумулятора, отсутствие сети.</li>
+      <li>Правообладатель <strong>НЕ НЕСЁТ ОТВЕТСТВЕННОСТИ</strong> за любые убытки, потерю данных, материальный ущерб, производственные простои, упущенную выгоду или иные последствия, возникшие в результате использования или невозможности использования Приложения.</li>
+      <li>Пользователь использует Приложение <strong>НА СВОЙ СОБСТВЕННЫЙ СТРАХ И РИСК</strong>.</li>
+      <li>Пользователь несёт полную ответственность за сохранность своих данных: история, избранное и настройки хранятся только на устройстве и могут быть утрачены при удалении Приложения, сбросе устройства или сбое.</li>
+    </ul>
 
-  <h3>4. Отсутствие претензий</h3>
-  <p class="n">4.1. Используя Приложение, Пользователь подтверждает, что <strong>НЕ БУДЕТ ПРЕДЪЯВЛЯТЬ</strong> Правообладателю каких-либо претензий, требований, исков или иных обращений, связанных с использованием Приложения, включая точность расчётов, полноту и актуальность котировок, потерю данных или законность действий самого Пользователя.</p>
-  <p class="n">4.2. Пользователь принимает полную ответственность за все действия, совершённые на основании данных, полученных из Приложения.</p>
-  <p class="n">4.3. Любые претензии, не урегулированные в досудебном порядке, рассматриваются по месту регистрации Правообладателя.</p>
+    <h3>3. Законность использования</h3>
+    <p>3.1. Пользователь обязуется использовать Приложение исключительно в рамках действующего законодательства Российской Федерации и страны своего пребывания.</p>
+    <p>3.2. Пользователь не вправе использовать Приложение для действий, нарушающих права третьих лиц, а также для подделки документов, отчётности или результатов измерений.</p>
+    <p>3.3. Вся ответственность за неправомерное использование Приложения и за решения, принятые на основе его расчётов, лежит исключительно на Пользователе.</p>
 
-  <h3>5. Заключительные положения</h3>
-  <p class="n">5.1. Правообладатель вправе в любое время вносить изменения в Соглашение. Новая редакция вступает в силу с момента публикации.</p>
-  <p class="n">5.2. При несогласии с новой редакцией Пользователь обязан прекратить использование Приложения.</p>
-</section>
+    <h3>4. Отсутствие претензий</h3>
+    <p>4.1. Используя Приложение, Пользователь подтверждает, что <strong>НЕ БУДЕТ ПРЕДЪЯВЛЯТЬ</strong> Правообладателю каких-либо претензий, требований, исков или иных обращений, связанных с использованием Приложения, включая точность расчётов, полноту и актуальность котировок и налоговых ставок, потерю данных или законность действий самого Пользователя.</p>
+    <p>4.2. Пользователь принимает полную ответственность за все действия, совершённые на основании данных, полученных из Приложения.</p>
+    <p>4.3. Любые претензии, не урегулированные в досудебном порядке, рассматриваются по месту регистрации Правообладателя.</p>
 
-<section class="card" id="sources">
-  <p class="kicker">Приложение к документу</p>
-  <h2>Источники данных</h2>
-  <table>
-    <tr><th>Раздел</th><th>Источник</th></tr>
-    <tr><td>Валюты</td><td>Официальный курс ЦБ РФ через публичное зеркало cbr-xml-daily.ru</td></tr>
-    <tr><td>Криптовалюты</td><td>CoinGecko, цены в долларах, пересчёт в рубли по курсу ЦБ РФ</td></tr>
-    <tr><td>Акции, фонды, облигации Мосбиржи</td><td>MOEX ISS</td></tr>
-    <tr><td>Мировые акции и ETF</td><td>Stooq, при недоступности - Yahoo Finance</td></tr>
-    <tr><td>Драгоценные металлы</td><td>Учётные цены ЦБ РФ в рублях за грамм; при недоступности - Stooq или токенизированное золото PAXG/XAUT</td></tr>
-    <tr><td>Налоговые ставки</td><td>Приведены для РФ и носят справочный характер: страховые взносы, вычеты и региональные льготы не учитываются</td></tr>
-  </table>
-  <p>Все остальные разделы, конвертеры и калькуляторы работают полностью офлайн и не обращаются к сети.</p>
-</section>
+    <h3>5. Заключительные положения</h3>
+    <p>5.1. Правообладатель вправе в любое время вносить изменения в Соглашение. Новая редакция вступает в силу с момента публикации.</p>
+    <p>5.2. При несогласии с новой редакцией Пользователь обязан прекратить использование Приложения.</p>
+  </section>
 
-<section class="card" id="contacts">
-  <p class="kicker">Обратная связь</p>
-  <h2>Контакты</h2>
-  <p>По всем вопросам, связанным с настоящей Политикой и Соглашением, вы можете обратиться по адресу:</p>
-  <p><strong><a href="mailto:kayfull.in@yandex.ru">kayfull.in@yandex.ru</a></strong></p>
-  <p>Дата публикации: 17 декабря 2026 г.</p>
-  <p>Ссылка на актуальную версию: <a href="https://kayfull-in.github.io/Converter-PRO/legal.html">kayfull-in.github.io/Converter-PRO/legal.html</a></p>
-</section>
+  <section class="card" id="sources">
+    <p class="kicker">Приложение к документу</p>
+    <h2>Источники данных</h2>
+    <table>
+      <tr><th>Раздел</th><th>Источник и актуальность</th></tr>
+      <tr><td>Валюты</td><td>Официальный курс ЦБ РФ через публичное зеркало cbr-xml-daily.ru</td></tr>
+      <tr><td>Криптовалюты</td><td>CoinGecko, цены в долларах, пересчёт в рубли по курсу ЦБ РФ</td></tr>
+      <tr><td>Акции, фонды, облигации Мосбиржи</td><td>MOEX ISS</td></tr>
+      <tr><td>Мировые акции и ETF</td><td>Stooq, при недоступности - Yahoo Finance</td></tr>
+      <tr><td>Драгоценные металлы</td><td>Учётные цены ЦБ РФ в рублях за грамм; при недоступности - Stooq или токенизированное золото PAXG/XAUT</td></tr>
+      <tr><td>Налоговые ставки</td><td>Приведены для РФ и действительны на момент публикации настоящей редакции. Со временем могут стать устаревшими - см. предупреждение ниже. Страховые взносы, вычеты и региональные льготы не учитываются.</td></tr>
+    </table>
+
+    <div class="box warn">
+      <p class="t">Налоговые ставки могут устареть</p>
+      <p>Приведённые ставки, пороги и правила расчёта действительны <strong>на дату публикации настоящей редакции документа</strong>.</p>
+      <p>Законодательство о налогах и сборах изменяется: ставки, границы применения, льготы, вычеты и порядок исчисления могут быть пересмотрены государством. По этой причине в какой-то момент значения, заложенные в Приложении, <strong>могут перестать соответствовать действующим нормам</strong>.</p>
+      <p>Пользователю необходимо учитывать это и самостоятельно сверять актуальные нормы законодательства перед применением расчётов в отчётности, договорах и платёжных документах. Правообладатель не обязан отслеживать изменения законодательства и обновлять ставки в Приложении.</p>
+    </div>
+
+    <p>Все остальные разделы, конвертеры и калькуляторы работают полностью офлайн и не обращаются к сети.</p>
+  </section>
+
+  <section class="card" id="contacts">
+    <p class="kicker">Обратная связь</p>
+    <h2>Контакты</h2>
+    <p>По всем вопросам, связанным с настоящей Политикой и Соглашением, вы можете обратиться по адресу:</p>
+    <p><a class="mail" href="mailto:kayfull.in@yandex.ru">kayfull.in@yandex.ru</a></p>
+    <p>Дата публикации: 17 декабря 2026 г.</p>
+    <p>Ссылка на актуальную версию: <a href="https://kayfull-in.github.io/Converter-PRO/legal.html">kayfull-in.github.io/Converter-PRO/legal.html</a></p>
+  </section>
 
 </main>
 
 <footer>
   <div class="wrap">Конвертер PRO · Единый документ · 12+</div>
 </footer>
+
+<button class="top" id="top" type="button" aria-label="Наверх">↑</button>
+
+<script>
+(function(){
+  var fill = document.getElementById('fill');
+  var topBtn = document.getElementById('top');
+  var links = [].slice.call(document.querySelectorAll('.nav a[data-s]'));
+  var secs = links.map(function(a){ return document.getElementById(a.getAttribute('data-s')); });
+  var ticking = false;
+
+  function paint(){
+    ticking = false;
+    var doc = document.documentElement;
+    var max = (doc.scrollHeight - window.innerHeight) || 1;
+    var y = window.pageYOffset || doc.scrollTop || 0;
+    var p = Math.max(0, Math.min(1, y / max));
+    if (fill) fill.style.width = (p * 100).toFixed(2) + '%';
+    if (topBtn) topBtn.className = y > 420 ? 'top show' : 'top';
+
+    var line = y + 120, active = -1;
+    for (var i = 0; i < secs.length; i++){
+      var s = secs[i];
+      if (s && s.offsetTop <= line) active = i;
+    }
+    for (var j = 0; j < links.length; j++){
+      links[j].className = (j === active) ? 'on' : '';
+    }
+  }
+
+  function onScroll(){
+    if (!ticking){ ticking = true; window.requestAnimationFrame(paint); }
+  }
+
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', onScroll);
+  if (topBtn) topBtn.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+  paint();
+})();
+</script>
 
 </body>
 </html>
